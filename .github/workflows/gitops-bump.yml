@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          response="$(curl -fsSL -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/jode84/mlops-project-1/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1')"
+          response="$(curl -fsSL -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/jode84/mlops-project-1/actions/workflows/ci.yml/runs?branch=main&status=success&event=push&per_page=1')"
           sha="$(python -c 'import json,sys; d=json.load(sys.stdin); r=d.get("workflow_runs",[]); print(r[0]["head_sha"] if r else "")' <<< "$response")"
           if [[ -z "$sha" ]]; then
             echo "No successful Lab 3 CI run was found." >&2
