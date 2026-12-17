@@ -1,0 +1,48 @@
+name: Update GitOps image from Lab 3
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  bump-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitOps repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Read latest successful Lab 3 CI commit
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$(curl -fsSL -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/jode84/mlops-project-1/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1')"
+          sha="$(python -c 'import json,sys; d=json.load(sys.stdin); r=d.get("workflow_runs",[]); print(r[0]["head_sha"] if r else "")' <<< "$response")"
+          if [[ -z "$sha" ]]; then
+            echo "No successful Lab 3 CI run was found." >&2
+            exit 1
+          fi
+          echo "tag=${sha:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Update the deployed image tag
+        env:
+          IMAGE_TAG: ${{ steps.source.outputs.tag }}
+        run: |
+          set -euo pipefail
+          current="$(sed -n 's/^    newTag: *//p' deploy/base/kustomization.yaml | tr -d '"')"
+          if [[ "$current" == "$IMAGE_TAG" ]]; then
+            echo "Already using Lab 3 image tag $IMAGE_TAG."
+            exit 0
+          fi
+          sed -i -E "s/^    newTag:.*/    newTag: \"$IMAGE_TAG\"/" deploy/base/kustomization.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deploy/base/kustomization.yaml
+          git commit -m "deploy: track Lab 3 image $IMAGE_TAG"
+          git push
