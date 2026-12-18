@@ -106,10 +106,9 @@ The report is intentionally not checked in until the generator has actually run.
 
 ```powershell
 py -m venv .venv-lab5
-.\.venv-lab5\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r drift\requirements.txt
-python drift\drift_report.py
+.\.venv-lab5\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-lab5\Scripts\python.exe -m pip install -r drift\requirements.txt
+.\.venv-lab5\Scripts\python.exe drift\drift_report.py
 Test-Path .\reports\drift_report.html
 ```
 
