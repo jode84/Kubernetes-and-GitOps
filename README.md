@@ -84,6 +84,8 @@ The drift script downloads the public Lab 3 reference dataset at runtime; it doe
 
 For the step-by-step Windows PowerShell commands, API timeout isolation, monitoring, load test, drift report generation, and controlled rollback demo, see [RUNBOOK-LAB5.md](RUNBOOK-LAB5.md).
 
+Run the read-only local preflight collector with `powershell -ExecutionPolicy Bypass -File .\\scripts\\verify-lab5.ps1`.
+
 ## Important
 
 Creating the repository and committing manifests does not mean Minikube, Argo CD, Grafana, load tests or the drift report have been run. Those runtime demonstrations must be performed on the laptop and shown in the Lab 5 video.
