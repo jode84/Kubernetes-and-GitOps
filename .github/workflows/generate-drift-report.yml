@@ -37,12 +37,26 @@ jobs:
         run: |
           set -euo pipefail
           test -s reports/drift_report.html
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/drift_report.html
-          if git diff --cached --quiet; then
-            echo "Drift report is already up to date."
-            exit 0
-          fi
-          git commit -m "reports: generate Lab 5 data drift report"
-          git push
+
+          # Rebase on the latest main in case a documentation or validation
+          # commit landed while the report was being generated.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            git add reports/drift_report.html
+            if git diff --cached --quiet; then
+              echo "Drift report is already up to date."
+              exit 0
+            fi
+            git commit -m "reports: generate Lab 5 data drift report"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying against the latest main." >&2
+          done
+
+          echo "Could not push the generated drift report after three attempts." >&2
+          exit 1
