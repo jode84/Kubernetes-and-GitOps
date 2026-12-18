@@ -78,7 +78,7 @@ The workflow `.github/workflows/gitops-bump.yml` polls the latest successful CI 
 - HPA: `kubectl get hpa -n churn -w`
 - Drift report: `pip install -r drift/requirements.txt && python drift/drift_report.py`
 
-The drift script downloads the public Lab 3 reference dataset at runtime; it does not modify the source repository. Commit the generated `reports/drift_report.html` after running it.
+The drift workflow (`.github/workflows/generate-drift-report.yml`) installs the pinned-range dependencies, downloads the public Lab 3 reference dataset at runtime, generates `reports/drift_report.html`, and commits the generated artifact to this Lab 5 repository. Run it manually from GitHub Actions when you need to refresh the report, or push a change under `drift/`. It never modifies the source Lab 3 repository.
 
 ## Windows PowerShell runbook
 
