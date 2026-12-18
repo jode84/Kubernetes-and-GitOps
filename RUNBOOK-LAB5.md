@@ -12,6 +12,12 @@ git status --short --branch
 
 The remote should be `https://github.com/jode84/Kubernetes-and-GitOps.git`.
 
+For one read-only summary of Git status, Kubernetes Pods/HPA/Metrics Server, Argo CD, Gateway, monitoring objects, and Gateway `/health` + `/metrics`, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\\scripts\\verify-lab5.ps1
+```
+
 ## 2. Confirm the deployed API
 
 The Lab 5 cluster should already have namespace `churn`, Deployment/Service `churn-api`, HPA `churn-api`, Gateway `churn-gateway`, and Argo CD Application `churn-api`.
