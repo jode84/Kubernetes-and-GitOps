@@ -108,23 +108,19 @@ Record the actual k6 summary and HPA replica counts. Do not claim the latency/er
 
 ## 5. Generate the real drift report
 
-The report is intentionally not checked in until the generator has actually run. From this repository:
+The report is generated and committed automatically by `.github/workflows/generate-drift-report.yml`. The workflow has already generated `reports/drift_report.html` in this repository. To refresh it, open GitHub Actions → **Generate Lab 5 drift report** → **Run workflow**. A push changing files under `drift/` also triggers it.
+
+For a local reproduction on Windows PowerShell, use a venv without needing to change the PowerShell execution policy:
 
 ```powershell
 py -m venv .venv-lab5
-.\.venv-lab5\Scripts\python.exe -m pip install --upgrade pip
-.\.venv-lab5\Scripts\python.exe -m pip install -r drift\requirements.txt
-.\.venv-lab5\Scripts\python.exe drift\drift_report.py
-Test-Path .\reports\drift_report.html
+.\\.venv-lab5\\Scripts\\python.exe -m pip install --upgrade pip
+.\\.venv-lab5\\Scripts\\python.exe -m pip install -r drift\\requirements.txt
+.\\.venv-lab5\\Scripts\\python.exe drift\\drift_report.py
+Test-Path .\\reports\\drift_report.html
 ```
 
-Only after the final command returns `True`, add and push the generated report:
-
-```powershell
-git add reports/drift_report.html
-git commit -m "reports: add generated Lab 5 drift report"
-git push origin main
-```
+The local command writes the report to `reports/drift_report.html`. The GitHub Actions workflow handles committing refreshed reports automatically when run from the repository.
 
 ## 6. Demonstrate GitOps rollback (controlled lab demo)
 
