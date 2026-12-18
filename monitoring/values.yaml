@@ -4,7 +4,7 @@ grafana:
   adminUser: admin
   adminPassword: change-me-in-class
   # Grafana loads bundled plugins slowly on a small Minikube node.
-  # Give startup up to 5 minutes before liveness/readiness checks take over.
+  # Give startup up to 20 minutes on a constrained Minikube node.
   startupProbe:
     httpGet:
       path: /api/health
@@ -13,7 +13,7 @@ grafana:
     initialDelaySeconds: 0
     periodSeconds: 10
     timeoutSeconds: 5
-    failureThreshold: 30
+    failureThreshold: 120
     successThreshold: 1
   livenessProbe:
     httpGet:
