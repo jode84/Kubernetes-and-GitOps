@@ -1,5 +1,7 @@
 {
-  "annotations": { "list": [] },
+  "annotations": {
+    "list": []
+  },
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -9,40 +11,110 @@
       "id": 1,
       "title": "Requests per second",
       "type": "timeseries",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "sum(rate(http_requests_total{path=\"/predict\"}[1m]))", "legendFormat": "requests/sec", "refId": "A" }],
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{path=\"/predict\"}[1m]))",
+          "legendFormat": "requests/sec",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
     },
     {
       "id": 2,
       "title": "p95 latency (seconds)",
       "type": "timeseries",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{path=\"/predict\"}[5m])))", "legendFormat": "p95", "refId": "A" }],
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{path=\"/predict\"}[5m])))",
+          "legendFormat": "p95",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
     },
     {
       "id": 3,
       "title": "Error rate",
       "type": "timeseries",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 }, "overrides": [] },
-      "targets": [{ "expr": "sum(rate(http_requests_total{path=\"/predict\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{path=\"/predict\"}[5m]))", "legendFormat": "5xx ratio", "refId": "A" }],
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{path=\"/predict\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{path=\"/predict\"}[5m]))",
+          "legendFormat": "5xx ratio",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      }
     },
     {
       "id": 4,
-      "title": "Prediction distribution",
-      "type": "barchart",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "sum by (le) (rate(churn_prediction_probability_bucket[5m]))", "legendFormat": "le={{le}}", "refId": "A", "format": "table" }],
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 }
+      "title": "Prediction requests by status",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(http_requests_total{path=\"/predict\"}[5m]))",
+          "legendFormat": "HTTP {{status}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      }
     }
   ],
   "refresh": "15s",
   "schemaVersion": 39,
-  "tags": ["AI381", "Lab5", "churn"],
-  "time": { "from": "now-15m", "to": "now" },
+  "tags": [
+    "AI381",
+    "Lab5",
+    "churn"
+  ],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
   "timezone": "browser",
   "title": "AI381 Churn API",
   "uid": "ai381-churn-api",
