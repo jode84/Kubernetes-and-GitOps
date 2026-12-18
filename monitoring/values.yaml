@@ -3,8 +3,7 @@ grafana:
   enabled: true
   adminUser: admin
   adminPassword: change-me-in-class
-  # Grafana loads bundled plugins slowly on a small Minikube node.
-  # Give startup up to 20 minutes on a constrained Minikube node.
+  # Allow Grafana enough time to initialize its bundled plugins and APIs.
   startupProbe:
     httpGet:
       path: /api/health
@@ -27,11 +26,11 @@ grafana:
     successThreshold: 1
   resources:
     requests:
-      cpu: 50m
-      memory: 128Mi
-    limits:
-      cpu: 300m
+      cpu: 200m
       memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
 prometheus:
   enabled: true
   prometheusSpec:
