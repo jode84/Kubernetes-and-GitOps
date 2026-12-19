@@ -74,6 +74,15 @@ kubectl get servicemonitor -n churn
 kubectl get prometheusrule -n churn
 ```
 
+Provision the committed dashboard automatically through the Grafana dashboard sidecar (the kube-prometheus-stack chart enables dashboard sidecar discovery by default):
+
+```powershell
+kubectl apply -f .\\monitoring\\dashboard-configmap.yaml
+kubectl get configmap ai381-churn-dashboard -n monitoring
+```
+
+Then refresh Grafana Dashboards; the dashboard should appear under the AI381 folder. If the sidecar is disabled in a customized Helm release, use the manual JSON import described below.
+
 Open Grafana in a separate terminal:
 
 ```powershell
