@@ -43,7 +43,7 @@ expected = {
     "Requests per second",
     "p95 latency (seconds)",
     "Error rate",
-    "Prediction distribution",
+    "Prediction requests by status",
 }
 actual = {panel.get("title") for panel in panels}
 if len(panels) != 4 or actual != expected:
