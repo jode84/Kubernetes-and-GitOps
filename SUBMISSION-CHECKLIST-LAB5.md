@@ -14,7 +14,7 @@ Use this checklist on the laptop before submitting. A committed file is not proo
 - [ ] `kubectl get hpa -n churn` shows metrics and current/desired replicas.
 - [ ] `kubectl -n argocd get application churn-api` shows the final app Synced/Healthy.
 - [ ] API `/health` returns HTTP 200.
-- [ ] Import `monitoring/dashboard.json` into Grafana and show all four panels with real traffic.
+- [ ] Run `powershell -ExecutionPolicy Bypass -File .\\scripts\\prepare-monitoring.ps1` to apply the Grafana dashboard ConfigMap and SLO rules. Refresh Grafana → Dashboards → AI381, then show all four panels with real traffic.
 - [ ] Prometheus shows the four rules from `monitoring/slo-rules.yaml` loaded. An OK rule is not a firing alert.
 - [ ] Run `loadtest/k6.js`; capture the actual k6 summary and HPA behavior. Report failures honestly.
 - [ ] Perform the controlled bad-image GitOps rollback only when ready to record; revert immediately and verify healthy pods and API health.
