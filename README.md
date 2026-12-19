@@ -89,3 +89,8 @@ Run the read-only local preflight collector with `powershell -ExecutionPolicy By
 ## Important
 
 Creating the repository and committing manifests does not mean Minikube, Argo CD, Grafana, load tests or the drift report have been run. Those runtime demonstrations must be performed on the laptop and shown in the Lab 5 video.
+
+
+## Final submission checklist
+
+Use [SUBMISSION-CHECKLIST-LAB5.md](SUBMISSION-CHECKLIST-LAB5.md) for the final runtime evidence, cost validation, video and Teams submission checks.
