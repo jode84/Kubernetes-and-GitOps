@@ -18,6 +18,16 @@ For one read-only summary of Git status, Kubernetes Pods/HPA/Metrics Server, Arg
 powershell -ExecutionPolicy Bypass -File .\\scripts\\verify-lab5.ps1
 ```
 
+## 1A. Deep read-only diagnostics when components are unhealthy
+
+If the summary reports Metrics API unavailable, Argo CD Degraded, Gateway not Programmed, or monitoring Pods in CrashLoopBackOff, collect the detailed causes before applying fixes:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\diagnose-lab5.ps1
+```
+
+This script only reads cluster state, events, descriptions, and logs. It does not restart, patch, apply, or delete resources. Its output identifies whether failures come from node pressure, missing Metrics Server endpoints, Gateway controller status, Argo CD health checks, or container startup errors. Share the complete output for diagnosis; redact credentials or tokens if any appear.
+
 ## 2. Confirm the deployed API
 
 The Lab 5 cluster should already have namespace `churn`, Deployment/Service `churn-api`, HPA `churn-api`, Gateway `churn-gateway`, and Argo CD Application `churn-api`.
