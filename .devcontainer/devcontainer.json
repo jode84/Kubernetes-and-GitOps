@@ -9,6 +9,7 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "version": "latest",
+      "moby": false,
       "enableNonRootDocker": true
     },
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
