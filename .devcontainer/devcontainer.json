@@ -1,6 +1,6 @@
 {
   "name": "Lab 5 Kubernetes and GitOps",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "hostRequirements": {
     "cpus": 4,
     "memory": "16gb",
@@ -9,7 +9,6 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "version": "latest",
-      "moby": false,
       "enableNonRootDocker": true
     },
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
