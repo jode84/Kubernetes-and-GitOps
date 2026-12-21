@@ -93,16 +93,16 @@ data:
         },
         {
           "id": 4,
-          "title": "Prediction requests by status",
-          "type": "timeseries",
+          "title": "Prediction distribution",
+          "type": "barchart",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
           },
           "targets": [
             {
-              "expr": "sum by (status) (rate(http_requests_total{path=\"/predict\"}[5m]))",
-              "legendFormat": "HTTP {{status}}",
+              "expr": "sum by (le) (rate(churn_prediction_probability_bucket[5m]))",
+              "legendFormat": "le={{le}}",
               "refId": "A"
             }
           ],
@@ -130,3 +130,4 @@ data:
       "uid": "ai381-churn-api",
       "version": 1
     }
+    

@@ -12,6 +12,7 @@ required=(
   "deploy/base/hpa.yaml"
   "deploy/base/gateway.yaml"
   "deploy/base/servicemonitor.yaml"
+  "deploy/base/slo-rules.yaml"
   "deploy/base/kustomization.yaml"
   "deploy/platform/gatewayclass.yaml"
   "deploy/argocd/application.yaml"
@@ -31,6 +32,9 @@ kubectl kustomize deploy/base > /tmp/lab5-rendered.yaml
 grep -q 'kind: Deployment' /tmp/lab5-rendered.yaml
 grep -q 'kind: HorizontalPodAutoscaler' /tmp/lab5-rendered.yaml
 grep -q 'kind: ServiceMonitor' /tmp/lab5-rendered.yaml
+grep -q 'kind: PrometheusRule' /tmp/lab5-rendered.yaml
+grep -q 'ChurnApiAvailabilitySLOBreach' /tmp/lab5-rendered.yaml
+grep -q 'ChurnApiLatencySLOBreach' /tmp/lab5-rendered.yaml
 
 echo "==> Validating Grafana dashboard JSON and four required panels"
 python - <<'PY'
@@ -43,7 +47,7 @@ expected = {
     "Requests per second",
     "p95 latency (seconds)",
     "Error rate",
-    "Prediction requests by status",
+    "Prediction distribution",
 }
 actual = {panel.get("title") for panel in panels}
 if len(panels) != 4 or actual != expected:
