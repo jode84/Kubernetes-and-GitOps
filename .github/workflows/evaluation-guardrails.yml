@@ -1,0 +1,35 @@
+name: Evaluation and guardrails
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "evaluation/**"
+      - ".github/workflows/evaluation-guardrails.yml"
+  push:
+    branches:
+      - main
+      - "jodie-evaluation-guardrails"
+    paths:
+      - "evaluation/**"
+      - ".github/workflows/evaluation-guardrails.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  golden-set:
+    name: Golden set and guardrail regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest -v evaluation.test_guardrails
+      - name: Run golden set
+        run: python -m evaluation.run_golden_set
