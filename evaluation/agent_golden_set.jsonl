@@ -1,0 +1,5 @@
+{"id":"k8s-service-en","language":"en","question":"In one or two sentences, what does a Kubernetes Service provide?","expected_any":["stable endpoint","network","pods","connect"],"min_matches":1}
+{"id":"k8s-deployment-en","language":"en","question":"What does a Kubernetes Deployment manage?","expected_any":["replicas","desired state","rollout","pods"],"min_matches":1}
+{"id":"http-500-en","language":"en","question":"What does HTTP status code 500 usually indicate?","expected_any":["server error","internal error","server-side"],"min_matches":1}
+{"id":"machine-learning-ar","language":"ar","question":"اشرح باختصار ما المقصود بتعلّم الآلة.","expected_any":["بيانات","نموذج","يتعلم","التعلم"],"min_matches":1}
+{"id":"data-drift-ar","language":"ar","question":"ما المقصود بانحراف البيانات في أنظمة تعلم الآلة؟","expected_any":["توزيع","البيانات","تغير","تغيير"],"min_matches":1}

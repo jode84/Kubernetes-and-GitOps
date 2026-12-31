@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-agent-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  llm-agent-dashboard.json: |
+    {
+      "uid": "ai381-llm-agent",
+      "title": "AI381 LLM Agent Operations",
+      "tags": ["AI381", "Part2", "LLM", "Agent"],
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "15s",
+      "time": {"from": "now-1h", "to": "now"},
+      "panels": [
+        {"id": 1, "title": "Agent requests / sec", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_requests_total[1m]))", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}},
+        {"id": 2, "title": "p95 agent latency (seconds)", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(llm_agent_request_duration_seconds_bucket[5m])))", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}},
+        {"id": 3, "title": "5xx error ratio", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(llm_agent_requests_total[5m])), 1e-9)", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}},
+        {"id": 4, "title": "Prompt tokens / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_prompt_tokens_total[1m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}},
+        {"id": 5, "title": "Completion tokens / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_completion_tokens_total[1m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}},
+        {"id": 6, "title": "Part 1 tool calls / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (status) (rate(llm_agent_tool_calls_total[1m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}},
+        {"id": 7, "title": "Cache hits / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_cache_hits_total[1m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}},
+        {"id": 8, "title": "Guardrail blocks / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (category) (rate(llm_agent_guardrail_blocks_total[1m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24}}
+      ]
+    }

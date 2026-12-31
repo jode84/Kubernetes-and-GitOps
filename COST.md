@@ -32,3 +32,8 @@ Use the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculato
 2. AKS tier, node VM SKU/count/hours, load balancer, disks and monitoring.
 3. Container Apps vCPU-seconds, GiB-seconds, request volume and log ingestion.
 4. Monthly totals and assumptions.
+
+
+## Part 2 LLM cost evidence
+
+The local Ollama agent cost model and the measured before/after cache optimisation are documented in [finops/COST-REPORT.md](finops/COST-REPORT.md). Run the cache benchmark and attach its generated JSON before reporting measured unit costs; the existing Azure ranges above remain planning estimates only.

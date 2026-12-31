@@ -107,7 +107,7 @@ To inspect Prometheus rules/alerts, open another terminal and run:
 kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
 ```
 
-Browse to `http://127.0.0.1:9090/alerts`. Alertmanager notifications are disabled in the slim local values; the Prometheus rules can still be evaluated and shown here.
+Browse to `http://127.0.0.1:9090/alerts`. The current slim local values enable Alertmanager with small resource limits so the alert path is present for the demo. No external notification receiver is configured by default; show the Prometheus alert state in this local lab.
 
 ## 4. Load test and HPA evidence
 
