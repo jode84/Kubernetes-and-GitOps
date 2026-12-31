@@ -217,6 +217,8 @@ def run_agent(request: AgentRequest):
                 cache_span.set_attribute("agent.cache_hit", True)
                 context = trace.get_current_span().get_span_context()
                 cached["cache_hit"] = True
+                # No LLM tokens are consumed on a cache hit; keep FinOps counters honest.
+                cached["usage"] = {"prompt_tokens": 0, "completion_tokens": 0}
                 cached["trace_id"] = format(context.trace_id, "032x") if context.is_valid else None
                 return cached
 
