@@ -11,9 +11,13 @@ spec:
       rules:
         - record: llm_agent:availability:ratio_5m
           expr: |
-            sum(rate(llm_agent_requests_total{status!~"5.."}[5m]))
-            /
-            clamp_min(sum(rate(llm_agent_requests_total[5m])), 1e-9)
+            (
+              sum(rate(llm_agent_requests_total{status!~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(llm_agent_requests_total[5m])), 1e-9)
+            )
+            and
+            sum(rate(llm_agent_requests_total[5m])) > 0
         - record: llm_agent:latency_p95:5m
           expr: histogram_quantile(0.95, sum by (le) (rate(llm_agent_request_duration_seconds_bucket[5m])))
         - record: churn:prediction_probability_p95:1h
