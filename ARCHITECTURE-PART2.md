@@ -13,6 +13,7 @@ The request path is:
 
 ## Mermaid diagram
 
+```mermaid
 flowchart TD
     U[User] --> G[FastAPI Agent and Guardrails]
     G -->|chat and tool schema| O[Ollama Qwen2.5 3B in Docker Compose]
@@ -28,6 +29,7 @@ flowchart TD
     C[GitHub Actions: unit tests, guardrails and bilingual LLM golden set] --> R[PR quality gate]
     R --> A[Argo CD sync from main]
     A --> G
+```
 
 ## Memory-aware serving decision
 
