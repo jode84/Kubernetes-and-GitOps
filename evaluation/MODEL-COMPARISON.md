@@ -37,7 +37,8 @@ Qwen2.5 3B is the provisional candidate because Arabic is explicitly listed amon
 
 ## Primary model references
 
-- [Ollama Qwen2.5 3B model page](https://ollama.com/library/qwen2.5:3b)
+- [Qwen2.5 3B Instruct official model card and license](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct)
+- [Qwen2.5 official release and per-size license table](https://qwenlm.github.io/blog/qwen2.5-llm/)
+- [Ollama Qwen2.5 3B tag, quantization and download size](https://ollama.com/library/qwen2.5:3b)
+- [Meta Llama 3.2 3B Instruct official model card, supported languages and license](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)
 - [Ollama Llama 3.2 model page](https://ollama.com/library/llama3.2)
-- [Qwen2.5 model and license details](https://ollama.com/library/qwen2.5)
-- [Meta Llama 3.2 model information](https://ollama.com/library/llama3.2)
