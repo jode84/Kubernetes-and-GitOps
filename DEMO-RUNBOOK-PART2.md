@@ -1,6 +1,49 @@
 # AI381 Part 2 — Local demo runbook
 
-These steps assume Docker Desktop, WSL integration and Minikube are already running. They also assume the Part 1 churn API, Argo CD and the monitoring stack have been installed using the Lab 5 runbook. Run commands from the repository root in Windows PowerShell unless stated otherwise.
+These steps assume Docker Desktop, WSL integration and Minikube are already running. Run commands from the repository root in Windows PowerShell unless stated otherwise.
+
+## 0. Prepare the Lab 5 services first (only if they are not already deployed)
+
+The Part 2 agent calls the actual Part 1 churn API. A fresh Minikube cluster that only has the hello-minikube test app is not ready yet. Check first:
+
+    minikube status
+    kubectl get nodes
+    kubectl get pods -n churn
+    kubectl -n argocd get applications
+    helm version
+
+If `helm version` is not recognised, install Helm from PowerShell:
+
+    winget install Helm.Helm
+
+Close and reopen PowerShell, then confirm `helm version` works. Enable the Metrics Server addon for the Part 1 HPA:
+
+    minikube addons enable metrics-server
+
+Install the Envoy Gateway and monitoring chart used by the existing Lab 5 manifests:
+
+    helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version v1.9.2 -n envoy-gateway-system --create-namespace --wait
+    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+    helm repo update
+    helm upgrade --install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace -f monitoring/values.yaml --wait
+
+Install Argo CD and wait for its API server:
+
+    kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+    kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.4/manifests/install.yaml
+    kubectl -n argocd rollout status deploy/argocd-server --timeout=300s
+
+Deploy the existing Part 1 platform and its Argo CD Application:
+
+    kubectl apply -f deploy/platform/gatewayclass.yaml
+    kubectl apply -k deploy/base
+    kubectl apply -f deploy/argocd/application.yaml
+    kubectl -n argocd get applications
+    kubectl -n churn get pods
+
+Wait until the Part 1 `churn-api` pods are Running and the Argo CD `churn-api` application is Healthy/Synced. If the pods show `ImagePullBackOff`, verify that the GHCR package and image tag in `deploy/base/kustomization.yaml` are public and correct before continuing. Do not proceed to the Part 2 agent until `kubectl -n churn get pods` shows ready API pods.
+
+The current local monitoring values enable Alertmanager with small resource limits. After changing `monitoring/values.yaml`, rerun the Helm upgrade above so Alertmanager and the new local dashboard settings are applied. The repo's Part 1 runbook remains at [RUNBOOK-LAB5.md](RUNBOOK-LAB5.md).
 
 ## 1. Start the Ollama model beside Minikube
 
