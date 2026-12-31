@@ -56,5 +56,11 @@ jobs:
           OLLAMA_BASE_URL: http://127.0.0.1:11434
           OLLAMA_MODEL: qwen2.5:3b
         run: python -m evaluation.run_agent_golden_set --model qwen2.5:3b --min-pass-rate 0.80
+      - name: Set up kubectl for manifest rendering
+        uses: azure/setup-kubectl@v4
+        with:
+          version: latest
+      - name: Render Part 2 Kubernetes manifests
+        run: kubectl kustomize deploy/part2 > /tmp/part2-rendered.yaml
       - name: Build the agent container
         run: docker build -f agent/Dockerfile -t ai381-agent:ci .
