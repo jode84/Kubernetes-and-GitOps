@@ -1,0 +1,50 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: llm-agent-slo
+  namespace: llm-agent
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: llm-agent-slo
+      rules:
+        - record: llm_agent:availability:ratio_5m
+          expr: |
+            sum(rate(llm_agent_requests_total{status!~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(llm_agent_requests_total[5m])), 1e-9)
+        - record: llm_agent:latency_p95:5m
+          expr: histogram_quantile(0.95, sum by (le) (rate(llm_agent_request_duration_seconds_bucket[5m])))
+        - record: churn:prediction_probability_p95:1h
+          expr: histogram_quantile(0.95, sum by (le) (rate(churn_prediction_probability_bucket[1h])))
+        - record: churn:prediction_probability_p95:24h
+          expr: histogram_quantile(0.95, sum by (le) (rate(churn_prediction_probability_bucket[24h])))
+        - record: churn:prediction_probability_shift:ratio
+          expr: |
+            abs(churn:prediction_probability_p95:1h - churn:prediction_probability_p95:24h)
+            / clamp_min(churn:prediction_probability_p95:24h, 0.01)
+        - alert: LlmAgentAvailabilitySLOBreach
+          expr: llm_agent:availability:ratio_5m < 0.99
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "LLM agent availability is below the 99% SLO"
+            description: "Check the agent pod, Ollama host connection, and Part 1 /predict service."
+        - alert: LlmAgentLatencySLOBreach
+          expr: llm_agent:latency_p95:5m > 30
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "LLM agent p95 latency is above 30 seconds"
+            description: "Inspect the agent trace in Tempo and check Ollama CPU and memory use."
+        - alert: ChurnPredictionOutputDistributionShift
+          expr: churn:prediction_probability_shift:ratio > 0.20
+          for: 15m
+          labels:
+            severity: info
+          annotations:
+            summary: "Part 1 churn prediction output distribution shifted"
+            description: "The rolling 1-hour p95 churn probability differs by more than 20% from the 24-hour baseline. Check the Evidently feature-drift report before concluding model drift."

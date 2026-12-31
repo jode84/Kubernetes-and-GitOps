@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-drift-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  llm-drift-dashboard.json: |
+    {
+      "uid": "ai381-drift-watch",
+      "title": "AI381 Drift Watch",
+      "tags": ["AI381", "Part2", "Drift"],
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "30s",
+      "time": {"from": "now-24h", "to": "now"},
+      "panels": [
+        {"id": 1, "title": "Part 1 output probability p95 shift vs 24h baseline", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "churn:prediction_probability_shift:ratio", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}},
+        {"id": 2, "title": "Part 1 churn prediction probability distribution", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (le) (rate(churn_prediction_probability_bucket[5m]))", "legendFormat": "le={{le}}", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}},
+        {"id": 3, "title": "LLM input guardrail blocks / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum by (category) (rate(llm_agent_guardrail_blocks_total[5m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}},
+        {"id": 4, "title": "LLM agent prompt tokens / min", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "sum(rate(llm_agent_prompt_tokens_total[5m])) * 60", "refId": "A"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}},
+        {"id": 5, "title": "Feature-level drift evidence", "type": "text", "options": {"mode": "markdown", "content": "The probability-shift panels above are an output-distribution watch, not a substitute for feature-level drift analysis. Review the Evidently-generated [drift summary](https://github.com/jode84/Kubernetes-and-GitOps/blob/main/reports/drift_summary.html) and full [drift report](https://github.com/jode84/Kubernetes-and-GitOps/blob/main/reports/drift_report.html) before declaring model drift."}, "gridPos": {"h": 6, "w": 24, "x": 0, "y": 16}}
+      ]
+    }

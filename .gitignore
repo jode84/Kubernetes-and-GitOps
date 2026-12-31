@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.venv/
+evaluation/model-benchmark-results.json
+finops/cache-benchmark-results.json

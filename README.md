@@ -94,3 +94,8 @@ Creating the repository and committing manifests does not mean Minikube, Argo CD
 ## Final submission checklist
 
 Use [SUBMISSION-CHECKLIST-LAB5.md](SUBMISSION-CHECKLIST-LAB5.md) for the final runtime evidence, cost validation, video and Teams submission checks.
+
+
+## AI381 Project Part 2 — LLM and Agent Extension
+
+See [README-PART2.md](README-PART2.md) for the Part 2 architecture, Compose justification, CI/evaluation details and deployment overview. Follow [DEMO-RUNBOOK-PART2.md](DEMO-RUNBOOK-PART2.md) for exact local commands. The Ollama service runs in Docker Compose next to Minikube because the current local Minikube profile has 2 CPUs and 4 GiB RAM; this is the low-memory option allowed by the Part 2 brief.
