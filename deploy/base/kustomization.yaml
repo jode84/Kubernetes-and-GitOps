@@ -12,4 +12,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/jode84/mlops-churn-api
-    newTag: "781b697"
+    newTag: "8ca478d"
